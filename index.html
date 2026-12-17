@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gerenciamento Acadêmico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="brand-mark">SG</span><div><strong>Gestão Acadêmica</strong><small>Painel administrativo</small></div></div>
+    <span class="status"><i></i> Sistema online</span>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">SISTEMA DEMONSTRATIVO</p><h1>Gerenciamento acadêmico</h1><p>Cadastre e organize alunos e disciplinas em um só lugar.</p></div>
+      <div class="welcome-icon">▤</div>
+    </section>
+    <nav class="tabs" aria-label="Seções do sistema">
+      <button class="tab active" data-tab="alunos">Alunos</button>
+      <button class="tab" data-tab="disciplinas">Disciplinas</button>
+    </nav>
+
+    <section id="alunos" class="panel">
+      <div class="section-heading"><div><h2>Alunos</h2><p>Gerencie os registros de estudantes.</p></div><span id="student-count" class="count">0 registros</span></div>
+      <form id="student-form" class="form-card">
+        <input type="hidden" id="student-id">
+        <h3 id="student-form-title">Cadastrar aluno</h3>
+        <div class="form-grid">
+          <label>Nome completo<input id="student-name" required placeholder="Ex.: Ana Souza"></label>
+          <label>E-mail<input id="student-email" type="email" required placeholder="ana@email.com"></label>
+          <label>Curso<input id="student-course" required placeholder="Ex.: Sistemas de Informação"></label>
+        </div>
+        <div class="form-actions"><button class="primary" type="submit" id="student-submit">Salvar aluno</button><button class="secondary hidden" type="button" id="student-cancel">Cancelar edição</button></div>
+      </form>
+      <div id="student-message" class="message" role="status"></div>
+      <div class="table-wrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Curso</th><th>Ações</th></tr></thead><tbody id="students-list"></tbody></table></div>
+    </section>
+
+    <section id="disciplinas" class="panel hidden">
+      <div class="section-heading"><div><h2>Disciplinas</h2><p>Gerencie as disciplinas ofertadas.</p></div><span id="subject-count" class="count">0 registros</span></div>
+      <form id="subject-form" class="form-card">
+        <input type="hidden" id="subject-id">
+        <h3 id="subject-form-title">Cadastrar disciplina</h3>
+        <div class="form-grid">
+          <label>Nome da disciplina<input id="subject-name" required placeholder="Ex.: Desenvolvimento Web"></label>
+          <label>Código<input id="subject-code" required placeholder="Ex.: DWEB101"></label>
+          <label>Carga horária (horas)<input id="subject-workload" type="number" min="1" step="1" required placeholder="Ex.: 60"></label>
+        </div>
+        <div class="form-actions"><button class="primary" type="submit" id="subject-submit">Salvar disciplina</button><button class="secondary hidden" type="button" id="subject-cancel">Cancelar edição</button></div>
+      </form>
+      <div id="subject-message" class="message" role="status"></div>
+      <div class="table-wrap"><table><thead><tr><th>Disciplina</th><th>Código</th><th>Carga horária</th><th>Ações</th></tr></thead><tbody id="subjects-list"></tbody></table></div>
+    </section>
+    <footer>Projeto acadêmico demonstrativo • Frontend + API REST + SQLite</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
