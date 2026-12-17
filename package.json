@@ -1,0 +1,14 @@
+{
+  "name": "sistema-gerenciamento-academico",
+  "version": "1.0.0",
+  "description": "Sistema acadêmico demonstrativo com frontend, APIs RESTful e SQLite.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
